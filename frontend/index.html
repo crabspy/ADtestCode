@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Parts Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Vehicle Parts Management System</h1>
+      <p>Manage customers, vehicles, appointments, service requests, reviews, and reports efficiently.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="section-title">
+        <div>
+          <h2>Customer Registration</h2>
+          <p>Register customers with their vehicle details.</p>
+        </div>
+      </div>
+
+      <form id="customerForm" class="form-grid">
+        <input name="fullName" placeholder="Full name" required />
+        <input name="phone" placeholder="Phone" required />
+        <input name="email" type="email" placeholder="Email" />
+        <input name="address" placeholder="Address" />
+        <input name="vehicleNumber" placeholder="Vehicle number" required />
+        <input name="make" placeholder="Vehicle make" required />
+        <input name="model" placeholder="Vehicle model" required />
+        <input name="year" type="number" placeholder="Year" value="2020" required />
+        <input name="mileage" type="number" placeholder="Mileage" value="0" required />
+        <button type="submit">Register Customer</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <div>
+          <h2>Customer Search</h2>
+          <p>Search by name, phone, ID, or vehicle number.</p>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <input id="searchInput" placeholder="Example: BA-01-PA-1234, 9800000001, Kabir, 1" />
+        <button id="searchBtn">Search</button>
+        <button id="reloadBtn" class="secondary">Show All</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th>Vehicle</th>
+            </tr>
+          </thead>
+          <tbody id="customersTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <div class="panel">
+        <h2>Book Appointment</h2>
+        <form id="appointmentForm" class="stack-form">
+          <input name="customerId" type="number" placeholder="Customer ID" required />
+          <input name="vehicleId" type="number" placeholder="Vehicle ID optional" />
+          <input name="appointmentDate" type="datetime-local" required />
+          <textarea name="serviceReason" placeholder="Service reason" required></textarea>
+          <button type="submit">Book Appointment</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Request Unavailable Part</h2>
+        <form id="partRequestForm" class="stack-form">
+          <input name="customerId" type="number" placeholder="Customer ID" required />
+          <input name="partName" placeholder="Unavailable part name" required />
+          <textarea name="notes" placeholder="Notes"></textarea>
+          <button type="submit">Submit Request</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Service Review</h2>
+        <form id="reviewForm" class="stack-form">
+          <input name="customerId" type="number" placeholder="Customer ID" required />
+          <input name="rating" type="number" min="1" max="5" placeholder="Rating 1-5" required />
+          <textarea name="comment" placeholder="Review comment" required></textarea>
+          <button type="submit">Submit Review</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <div>
+          <h2>Customer Reports</h2>
+          <p>View top spenders, regular customers, and pending credit records.</p>
+        </div>
+        <button id="loadReportsBtn">Refresh Reports</button>
+      </div>
+
+      <div class="report-grid">
+        <div>
+          <h3>Top Spenders</h3>
+          <ul id="topSpenders"></ul>
+        </div>
+        <div>
+          <h3>Regular Customers</h3>
+          <ul id="regularCustomers"></ul>
+        </div>
+        <div>
+          <h3>Pending Credits</h3>
+          <ul id="pendingCredits"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Service Records</h2>
+      <div class="report-grid">
+        <div>
+          <h3>Appointments</h3>
+          <ul id="appointmentsList"></ul>
+        </div>
+        <div>
+          <h3>Part Requests</h3>
+          <ul id="partRequestsList"></ul>
+        </div>
+        <div>
+          <h3>Reviews</h3>
+          <ul id="reviewsList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <p id="message" class="message"></p>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

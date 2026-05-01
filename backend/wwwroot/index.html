@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>No_Limits | Vehicle Management Platform</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <i class="fas fa-car-side"></i>
+        <span>No_Limits</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-group">General</div>
+        <a href="#" class="nav-link active" onclick="showView('overview', event)"><i class="fas fa-home"></i> Dashboard</a>
+        <a href="#" class="nav-link" onclick="showView('customers', event)"><i class="fas fa-users"></i> Customers</a>
+        
+        <div class="nav-group">Staff / POS</div>
+        <a href="#" class="nav-link" onclick="showView('pos', event)"><i class="fas fa-shopping-cart"></i> Point of Sale</a>
+        <a href="#" class="nav-link" onclick="showView('services', event)"><i class="fas fa-tools"></i> Service Center</a>
+        
+        <div class="nav-group">Admin / Management</div>
+        <a href="#" class="nav-link" onclick="showView('reports', event)"><i class="fas fa-chart-line"></i> Financial Reports</a>
+        <a href="#" class="nav-link" onclick="showView('invoices', event)"><i class="fas fa-file-invoice-dollar"></i> All Invoices</a>
+        
+        <div class="nav-group">Customer Portal</div>
+        <a href="#" class="nav-link" onclick="showView('profile', event)"><i class="fas fa-user-circle"></i> My History</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-bar">
+        <h2 id="view-title">Dashboard Overview</h2>
+        <div class="user-profile">
+          <span>System Admin</span>
+          <img src="https://ui-avatars.com/api/?name=Admin&background=2c6bed&color=fff" alt="User">
+        </div>
+      </header>
+
+      <div class="content-area">
+        
+        <!-- View: Overview -->
+        <section id="view-overview" class="view-section active">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon" style="background: #e0f2fe; color: #0369a1;"><i class="fas fa-users"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Total Customers</span>
+                <h3 id="stat-cust-count">0</h3>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background: #fef3c7; color: #b45309;"><i class="fas fa-calendar-check"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Today's Appointments</span>
+                <h3 id="stat-appt-count">0</h3>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background: #dcfce7; color: #15803d;"><i class="fas fa-money-bill-wave"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Daily Sales</span>
+                <h3 id="stat-daily-sales">Rs. 0</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="section-title"><h3>Recent Sales</h3></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Invoice #</th><th>Customer</th><th>Total</th></tr></thead>
+                  <tbody id="recentSalesList"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="section-title"><h3>Recent Appointments</h3></div>
+              <ul id="appointmentsList" class="dashboard-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Customers -->
+        <section id="view-customers" class="view-section">
+          <div class="panel">
+            <div class="section-title"><h2>Customer Registration</h2></div>
+            <form id="customerForm" class="form-grid">
+              <input name="fullName" placeholder="Full name" required />
+              <input name="phone" placeholder="Phone" required />
+              <input name="email" type="email" placeholder="Email" />
+              <input name="address" placeholder="Address" />
+              <input name="vehicleNumber" placeholder="Vehicle number" required />
+              <input name="make" placeholder="Make" required />
+              <input name="model" placeholder="Model" required />
+              <input name="year" type="number" placeholder="Year" value="2023" required />
+              <input name="mileage" type="number" placeholder="Mileage" value="0" required />
+              <button type="submit"><i class="fas fa-user-plus"></i> Register Customer</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="section-title"><h2>Manage Customers</h2></div>
+            <div class="search-row">
+              <input id="searchInput" placeholder="Search by name, phone, or vehicle..." />
+              <button id="searchBtn"><i class="fas fa-search"></i> Search</button>
+              <button id="reloadBtn" class="secondary">Show All</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Vehicle</th></tr>
+                </thead>
+                <tbody id="customersTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: POS -->
+        <section id="view-pos" class="view-section">
+          <div class="pos-grid">
+            <div class="panel">
+              <div class="section-title"><h2>Point of Sale</h2></div>
+              <input id="posPartSearch" placeholder="Search parts..." class="search-input" />
+              <div class="table-wrap" style="height: 400px; overflow-y: auto; margin-top: 1rem;">
+                <table>
+                  <thead><tr><th>Part</th><th>Price</th><th>Stock</th><th>Add</th></tr></thead>
+                  <tbody id="posPartsTable"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="panel cart-panel">
+              <h2>Invoice Cart</h2>
+              <div class="cart-scroll">
+                <ul id="posCartItems" class="cart-list"></ul>
+              </div>
+              <div class="cart-totals">
+                <input id="posCustomerId" type="number" placeholder="Customer ID" required />
+                <div class="line-item"><span>Subtotal</span> <span id="posSubtotal">Rs. 0</span></div>
+                <div class="line-item discount"><span>Loyalty Discount</span> <span id="posDiscount">Rs. 0</span></div>
+                <div class="line-item grand"><span>Total Amount</span> <span id="posTotal">Rs. 0</span></div>
+                <input id="posPaidAmount" type="number" placeholder="Paid Amount" />
+                <button onclick="submitPosSale()" class="btn-block">Create Invoice</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Services -->
+        <section id="view-services" class="view-section">
+          <div class="grid-3">
+            <div class="panel">
+              <h3>Book Appointment</h3>
+              <form id="appointmentForm" class="stack-form">
+                <input name="customerId" type="number" placeholder="Customer ID" required />
+                <input name="appointmentDate" type="datetime-local" required />
+                <textarea name="serviceReason" placeholder="Reason for service" required></textarea>
+                <button type="submit">Book Now</button>
+              </form>
+            </div>
+            <div class="panel">
+              <h3>Request Part</h3>
+              <form id="partRequestForm" class="stack-form">
+                <input name="customerId" type="number" placeholder="Customer ID" required />
+                <input name="partName" placeholder="Part Name" required />
+                <textarea name="notes" placeholder="Notes"></textarea>
+                <button type="submit">Submit Request</button>
+              </form>
+            </div>
+            <div class="panel">
+              <h3>Service Review</h3>
+              <form id="reviewForm" class="stack-form">
+                <input name="customerId" type="number" placeholder="Customer ID" required />
+                <input name="rating" type="number" min="1" max="5" placeholder="Rating (1-5)" required />
+                <textarea name="comment" placeholder="Comment" required></textarea>
+                <button type="submit">Submit Review</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Reports -->
+        <section id="view-reports" class="view-section">
+          <div class="panel">
+            <div class="section-title">
+              <h2>Financial Reporting</h2>
+              <div class="btn-group">
+                <button onclick="getFinance('daily')" class="secondary">Daily</button>
+                <button onclick="getFinance('monthly')" class="secondary">Monthly</button>
+                <button onclick="getFinance('yearly')" class="secondary">Yearly</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Period</th><th>Invoices</th><th>Sales</th><th>Paid</th></tr></thead>
+                <tbody id="financeTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="section-title">
+              <h2>Customer Insights</h2>
+              <button id="loadReportsBtn" class="secondary"><i class="fas fa-sync"></i> Refresh Data</button>
+            </div>
+            <div class="report-grid">
+              <div class="insight-col">
+                <h4><i class="fas fa-crown" style="color: gold;"></i> Top Spenders</h4>
+                <ul id="topSpenders" class="insight-list"></ul>
+              </div>
+              <div class="insight-col">
+                <h4><i class="fas fa-redo" style="color: #2c6bed;"></i> Regular Customers</h4>
+                <ul id="regularCustomers" class="insight-list"></ul>
+              </div>
+              <div class="insight-col">
+                <h4><i class="fas fa-exclamation-circle" style="color: #ef4444;"></i> Pending Credits</h4>
+                <ul id="pendingCredits" class="insight-list"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Invoices -->
+        <section id="view-invoices" class="view-section">
+          <div class="panel">
+            <div class="section-title">
+              <h2>Invoice History</h2>
+              <button onclick="loadAllInvoices()" class="secondary"><i class="fas fa-sync"></i> Refresh List</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Invoice ID</th><th>Date</th><th>Customer ID</th><th>Total</th><th>Paid</th></tr>
+                </thead>
+                <tbody id="allInvoicesTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Profile -->
+        <section id="view-profile" class="view-section">
+          <div class="panel profile-lookup">
+            <h2>Customer History Lookup</h2>
+            <div class="search-row">
+              <input id="myCustId" placeholder="Enter Your ID or Phone" />
+              <button onclick="viewMyHistory()">Fetch Records</button>
+            </div>
+          </div>
+          <div id="myHistoryArea" style="display: none;" class="grid-2">
+            <div class="panel"><h3>My Purchases</h3><ul id="myPurchasesList" class="plain-list"></ul></div>
+            <div class="panel"><h3>My Appointments</h3><ul id="myApptsList" class="plain-list"></ul></div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <p id="message" class="message"></p>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
