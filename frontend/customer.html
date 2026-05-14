@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>No Limits Customer Panel</title>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body class="customer-page">
+  <header class="app-header customer-header">
+    <div>
+      <h1>Customer Dashboard</h1>
+      <p>Track your profile, appointments, and service requests in one place.</p>
+    </div>
+    <div class="page-actions">
+      <span id="customerWelcome">Welcome, Customer</span>
+      <button id="logoutBtn" class="secondary">Logout</button>
+    </div>
+  </header>
+
+  <main class="container dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span>Customer Center</span>
+        <small>My account</small>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#profileSection">Profile</a>
+        <a href="#historySection">History</a>
+        <a href="#actionsSection">Service Requests</a>
+      </nav>
+      <div class="sidebar-panel">
+        <h3>My Summary</h3>
+        <ul>
+          <li>Active appointments</li>
+          <li>Open requests</li>
+          <li>Recent reviews</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="main-panel">
+      <section class="panel" id="profileSection">
+        <h2>Your Profile</h2>
+        <div id="profileInfo"></div>
+        <form id="updateProfileForm" class="form-grid">
+          <input name="fullName" placeholder="Full name" required />
+          <input name="phone" placeholder="Phone" required />
+          <input name="address" placeholder="Address" required />
+          <button type="submit">Update Profile</button>
+        </form>
+      </section>
+
+      <section class="panel" id="historySection">
+        <h2>History</h2>
+        <div id="historyDetails"></div>
+      </section>
+
+      <section class="panel" id="actionsSection">
+        <div class="grid-3">
+          <div class="panel action-card">
+            <h3>Book Appointment</h3>
+            <form id="appointmentForm" class="stack-form">
+              <input name="vehicleId" type="number" placeholder="Vehicle ID (optional)" />
+              <input name="appointmentDate" type="datetime-local" required />
+              <textarea name="serviceReason" placeholder="Service reason" required></textarea>
+              <button type="submit">Book Appointment</button>
+            </form>
+          </div>
+          <div class="panel action-card">
+            <h3>Request Part</h3>
+            <form id="partRequestForm" class="stack-form">
+              <input name="partName" placeholder="Part name" required />
+              <textarea name="notes" placeholder="Notes about your request"></textarea>
+              <button type="submit">Submit Request</button>
+            </form>
+          </div>
+          <div class="panel action-card">
+            <h3>Review Service</h3>
+            <form id="reviewForm" class="stack-form">
+              <input name="rating" type="number" min="1" max="5" placeholder="Rating 1-5" required />
+              <textarea name="comment" placeholder="Your review" required></textarea>
+              <button type="submit">Submit Review</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <p id="message" class="message"></p>
+
+  <script src="js/shared.js"></script>
+  <script src="js/customer.js"></script>
+</body>
+</html>

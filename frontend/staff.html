@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>No Limits Staff Panel</title>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body class="staff-page">
+  <header class="app-header staff-header">
+    <div>
+      <h1>Staff Dashboard</h1>
+      <p>Sell parts, create invoices, and search customer records.</p>
+    </div>
+    <div class="page-actions">
+      <span id="staffWelcome">Welcome, Staff</span>
+      <button id="logoutBtn" class="secondary">Logout</button>
+    </div>
+  </header>
+
+  <main class="container dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span>Staff Hub</span>
+        <small>Sales & service</small>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#customerSearchSection">Customer Search</a>
+        <a href="#partsCatalog">Parts Catalog</a>
+        <a href="#salesCart">Sales Cart</a>
+      </nav>
+      <div class="sidebar-panel">
+        <h3>Support Tools</h3>
+        <ul>
+          <li>Quick search</li>
+          <li>Customer history</li>
+          <li>Fast checkout</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="main-panel">
+      <section class="panel" id="customerSearchSection">
+        <h2>Search Customer</h2>
+        <div class="search-row">
+          <input id="customerSearch" placeholder="Customer name, phone, ID, or vehicle" />
+          <button id="customerSearchBtn">Search</button>
+        </div>
+        <div id="customerInfo"></div>
+      </section>
+
+      <section class="panel" id="partsCatalog">
+        <h2>Parts Catalog</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="partsTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="salesCart">
+        <h2>Sales Cart</h2>
+        <div id="selectedCustomer" class="cart-summary" style="display:none;"></div>
+        <ul id="cartItems"></ul>
+        <div class="report-summary-grid">
+          <div><strong>Subtotal</strong><div id="cartSubtotal">Rs. 0</div></div>
+          <div><strong>Discount</strong><div id="cartDiscount">Rs. 0</div></div>
+          <div><strong>Total</strong><div id="cartTotal">Rs. 0</div></div>
+        </div>
+        <div class="form-grid">
+          <input id="paidAmount" type="number" placeholder="Paid amount" />
+          <button id="processSaleBtn">Create Invoice</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Customer Summary</h2>
+        <button id="loadSummaryBtn">Load Customer Report</button>
+        <div class="report-grid">
+          <div>
+            <h3>Top Spenders</h3>
+            <ul id="topSpenders"></ul>
+          </div>
+          <div>
+            <h3>Regular Customers</h3>
+            <ul id="regularCustomers"></ul>
+          </div>
+          <div>
+            <h3>Pending Credit</h3>
+            <ul id="pendingCredits"></ul>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <p id="message" class="message"></p>
+
+  <script src="js/shared.js"></script>
+  <script src="js/staff.js"></script>
+</body>
+</html>

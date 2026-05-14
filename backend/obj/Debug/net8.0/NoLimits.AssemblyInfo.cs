@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("NoLimits")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a36dd15df822df7b860f22b1c8006c1501e18db1")]
 [assembly: System.Reflection.AssemblyProductAttribute("NoLimits")]
 [assembly: System.Reflection.AssemblyTitleAttribute("NoLimits")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

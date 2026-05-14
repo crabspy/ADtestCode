@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>No Limits Admin Panel</title>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body class="admin-page">
+  <header class="app-header admin-header">
+    <div>
+      <h1>Admin Dashboard</h1>
+      <p>View financial reports and low-stock alerts for the vehicle parts store.</p>
+    </div>
+    <div class="page-actions">
+      <span id="adminWelcome">Welcome, Admin</span>
+      <button id="logoutBtn" class="secondary">Logout</button>
+    </div>
+  </header>
+
+  <main class="container dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span>Admin Console</span>
+        <small>Executive overview</small>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#financialReports">Financial Reports</a>
+        <a href="#lowStockSection">Low Stock Alerts</a>
+        <a href="#teamActions">Team Controls</a>
+      </nav>
+      <div class="sidebar-panel">
+        <h3>Quick Actions</h3>
+        <ul>
+          <li>Review invoices</li>
+          <li>Sync stock levels</li>
+          <li>Export dashboard</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="main-panel">
+      <section class="panel" id="financialReports">
+        <h2>Financial Reports</h2>
+        <div class="form-grid">
+          <div>
+            <label for="reportType">Report Type</label>
+            <select id="reportType">
+              <option value="daily">Daily</option>
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+            </select>
+          </div>
+          <div>
+            <button id="loadReportBtn">Load Report</button>
+          </div>
+        </div>
+        <div class="report-summary-grid">
+          <div><strong>Total Records</strong><div id="reportCount">0</div></div>
+          <div><strong>Total Sales</strong><div id="reportSales">Rs. 0</div></div>
+          <div><strong>Total Paid</strong><div id="reportPaid">Rs. 0</div></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th>Count</th>
+                <th>Total Sales</th>
+                <th>Total Paid</th>
+              </tr>
+            </thead>
+            <tbody id="financialTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="lowStockSection">
+        <h2>Low Stock Alerts</h2>
+        <div id="lowStockAlerts"></div>
+      </section>
+    </section>
+  </main>
+
+  <p id="message" class="message"></p>
+
+  <script src="js/shared.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
