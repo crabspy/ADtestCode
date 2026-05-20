@@ -28,7 +28,7 @@ function clearSession() {
 
 function logout() {
   clearSession();
-  window.location.href = "index.html";
+  window.location.href = "login.html";
 }
 
 async function request(path, options = {}) {
@@ -123,7 +123,26 @@ document.addEventListener('DOMContentLoaded', initSidebarNavigation);
 
 function showMessage(text, isError = false) {
   const message = document.getElementById("message");
-  if (!message) return;
+  if (!message) {
+    const toastContainer = document.getElementById("toastContainer");
+    if (toastContainer) {
+      const toast = document.createElement("div");
+      toast.className = `toast toast-${isError ? "error" : "success"}`;
+      toast.textContent = text;
+      toastContainer.appendChild(toast);
+      
+      // Force layout and show transition
+      setTimeout(() => toast.classList.add("show"), 10);
+      
+      // Auto remove toast
+      setTimeout(() => {
+        toast.classList.remove("show");
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+      return;
+    }
+    return;
+  }
   message.textContent = text;
   message.style.background = isError ? "#dc2626" : "#16a34a";
   message.classList.add("show");

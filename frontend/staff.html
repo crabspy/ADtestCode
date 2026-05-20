@@ -3,106 +3,391 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>No Limits Staff Panel</title>
-  <link rel="stylesheet" href="css/style.css?v=2" />
+  <title>No Limits - Staff Portal</title>
+  <link rel="stylesheet" href="css/style.css?v=6" />
 </head>
 <body class="staff-page">
-  <header class="app-header staff-header">
-    <div>
-      <h1>Staff Dashboard</h1>
-      <p>Sell parts, create invoices, and search customer records.</p>
-    </div>
-    <div class="page-actions">
-      <span id="staffWelcome">Welcome, Staff</span>
-      <button id="logoutBtn" class="secondary">Logout</button>
-    </div>
-  </header>
 
-  <main class="container dashboard-layout">
+  <!-- Clean Top Navigation -->
+  <nav class="top-navbar">
+    <div class="navbar-container">
+      <div class="navbar-logo">
+        <span>No Limits Staff</span>
+      </div>
+      <div class="navbar-right">
+        <button id="profileMenuBtn" class="profile-btn">👤</button>
+        <div id="profileMenuDropdown" class="profile-menu-dropdown">
+          <div class="profile-menu-header">
+            <p id="profileMenuName">Staff</p>
+            <small id="profileMenuEmail">staff@example.com</small>
+          </div>
+          <hr>
+          <button id="logoutMenuBtn" class="menu-option logout">🚪 Logout</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Welcome Section -->
+  <section class="welcome-section">
+    <div class="welcome-container">
+      <div class="welcome-text">
+        <span class="welcome-label">STAFF PORTAL</span>
+        <h1 id="welcomeName">Welcome Back, <span id="staffWelcome">Staff</span>!</h1>
+        <p id="welcomeSubtitle">Process customer sales, register new accounts, manage lookups, and review financial stats.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="main-container">
     <aside class="sidebar">
-      <div class="sidebar-brand">
-        <span>Staff Hub</span>
-        <small>Sales & service</small>
+      <div class="sidebar-header">
+        <h3>Menu</h3>
       </div>
       <nav class="sidebar-nav">
-        <a href="#customerSearchSection">Customer Search</a>
-        <a href="#partsCatalog">Parts Catalog</a>
-        <a href="#salesCart">Sales Cart</a>
+        <a href="#saleSection" class="nav-link active" data-section="saleSection">🛒 New Sale</a>
+        <a href="#customersSection" class="nav-link" data-section="customersSection">👤 Customer Lookup</a>
+        <a href="#registerSection" class="nav-link" data-section="registerSection">➕ Register Customer</a>
+        <a href="#reportsSection" class="nav-link" data-section="reportsSection">📊 Customer Reports</a>
       </nav>
-      <div class="sidebar-panel">
-        <h3>Support Tools</h3>
-        <ul>
-          <li>Quick search</li>
-          <li>Customer history</li>
-          <li>Fast checkout</li>
-        </ul>
+      <div class="sidebar-stats">
+        <h3>Quick Stats</h3>
+        <div class="stats-item">
+          <span class="stats-label">Role Privilege</span>
+          <span class="stats-value" style="font-size: 14px; text-transform: uppercase;">Staff</span>
+        </div>
       </div>
     </aside>
 
-    <section class="main-panel">
-      <section class="panel" id="customerSearchSection">
-        <h2>Search Customer</h2>
-        <div class="search-row">
-          <input id="customerSearch" placeholder="Customer name, phone, ID, or vehicle" />
-          <button id="customerSearchBtn">Search</button>
+    <main class="content-area">
+      <!-- Hidden Header for title syncing -->
+      <div style="display: none;" id="pageTitle">New Sale</div>
+      
+      <div id="message"></div>
+
+      <!-- ══════════════════════════════════════════
+           SECTION: NEW SALE
+      ══════════════════════════════════════════ -->
+      <section class="content-section active" id="saleSection">
+        <h2>New Sale</h2>
+
+        <!-- Customer Search -->
+        <div class="form-card" style="margin-bottom: 20px;">
+          <h3>Select Customer</h3>
+          <div class="search-row">
+            <input type="text" id="customerSearch" placeholder="Search by name, phone, or email…" style="padding: 12px; border: 1px solid #d0d0d0; border-radius: 8px; font-family: inherit; font-size: 14px;">
+            <button class="btn btn-primary" id="customerSearchBtn">Search</button>
+            <button class="btn btn-ghost" onclick="showSection('registerSection')">+ New Customer</button>
+          </div>
+          <div id="searchResults" style="display:none; margin-top: 12px; padding: 12px; background: white; border: 1px solid #e0e0e0; border-radius: 8px;"></div>
         </div>
-        <div id="customerInfo"></div>
+
+        <!-- Selected Customer Panel -->
+        <div id="customerPanel" style="display: block;">
+          <div class="panel-header">
+            <div class="panel-name" id="panelCustomerName">—</div>
+            <div style="display:flex; gap:8px">
+              <button class="btn btn-ghost btn-sm" id="viewDetailsBtn">View Details</button>
+              <button class="btn btn-danger btn-sm" onclick="clearSelectedCustomer()">✕ Clear</button>
+            </div>
+          </div>
+          <div id="panelCustomerInfo" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; font-size:13px; color:#555;"></div>
+        </div>
+
+        <!-- Parts + Cart -->
+        <div class="two-col">
+          <!-- Parts Catalog -->
+          <div class="form-card">
+            <h3>Parts Catalog</h3>
+            <div class="search-row" style="margin-bottom:12px; grid-template-columns: 1fr;">
+              <input type="text" id="partFilter" placeholder="Filter parts…" style="padding: 12px; border: 1px solid #d0d0d0; border-radius: 8px; font-family: inherit; font-size: 14px;">
+            </div>
+            <div class="table-wrap" style="max-height:400px; overflow-y:auto; margin-top: 12px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Part</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="partsTable">
+                  <tr><td colspan="4" class="empty-state">Loading…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Cart -->
+          <div>
+            <div id="cartSection" style="margin-bottom:20px;">
+              <h3>Shopping Cart</h3>
+              <div id="cartItems" style="margin-top: 12px;">
+                <div class="empty-state">No items in cart</div>
+              </div>
+              <div class="cart-totals" id="cartTotals" style="display:none">
+                <div class="row"><span>Subtotal</span><span class="mono" id="cartSubtotal">Rs. 0</span></div>
+                <div class="row discount-row" id="discountRow" style="display:none"><span>Discount (10%)</span><span class="mono" id="cartDiscount">Rs. 0</span></div>
+                <div class="row total-row"><span>Total</span><span class="mono" id="cartTotal">Rs. 0</span></div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <div class="form-group-col" style="margin-bottom: 16px;">
+                <label style="font-weight: 600; color: #1a1a1a; font-size: 14px; margin-bottom: 8px;">Amount Paid (Rs.)</label>
+                <input type="number" id="paidAmount" placeholder="0.00" min="0" style="padding: 12px; border: 1px solid #d0d0d0; border-radius: 8px; font-family: inherit; font-size: 14px;">
+              </div>
+              <button class="btn btn-primary" id="processSaleBtn" style="width:100%">Process Sale</button>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section class="panel" id="partsCatalog">
-        <h2>Parts Catalog</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Price</th>
-                <th>Stock</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="partsTable"></tbody>
-          </table>
+      <!-- ══════════════════════════════════════════
+           SECTION: CUSTOMER LOOKUP
+      ══════════════════════════════════════════ -->
+      <section class="content-section" id="customersSection">
+        <h2>Customer Lookup</h2>
+
+        <div class="form-card" style="margin-bottom:20px">
+          <div class="search-row">
+            <input type="text" id="lookupSearch" placeholder="Search by name, phone, or email…" style="padding: 12px; border: 1px solid #d0d0d0; border-radius: 8px; font-family: inherit; font-size: 14px;">
+            <button class="btn btn-primary" id="lookupSearchBtn">Search</button>
+          </div>
+          <div id="lookupResults" style="margin-top: 12px;"></div>
+        </div>
+
+        <!-- Customer Detail Panel -->
+        <div id="detailPanel" style="display:none">
+          <div class="form-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px">
+              <div>
+                <div style="font-family:'Segoe UI', sans-serif; font-weight:700; font-size:20px; color: #1e4d8b;" id="detailName">—</div>
+                <div style="color:#666; font-size:13px; margin-top:2px" id="detailSince">—</div>
+              </div>
+              <div style="display:flex; gap:8px">
+                <button class="btn btn-ghost btn-sm" onclick="selectCustomerForSale()">Use for Sale</button>
+              </div>
+            </div>
+
+            <!-- Info grid -->
+            <div id="detailInfo" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:20px; background: white; border: 1px solid #e0e0e0; padding: 16px; border-radius: 10px;"></div>
+
+            <!-- Tabs -->
+            <div class="detail-tabs">
+              <button class="detail-tab active" data-tab="vehiclesTab">Vehicles</button>
+              <button class="detail-tab" data-tab="purchasesTab">Purchases</button>
+              <button class="detail-tab" data-tab="appointmentsTab">Appointments</button>
+            </div>
+
+            <div class="tab-pane active" id="vehiclesTab">
+              <div id="vehiclesList"></div>
+              <button class="btn btn-ghost btn-sm mt-12" onclick="showAddVehicleModal()">+ Add Vehicle</button>
+            </div>
+            <div class="tab-pane" id="purchasesTab">
+              <div id="purchasesList"></div>
+            </div>
+            <div class="tab-pane" id="appointmentsTab">
+              <div id="appointmentsList"></div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="panel" id="salesCart">
-        <h2>Sales Cart</h2>
-        <div id="selectedCustomer" class="cart-summary" style="display:none;"></div>
-        <ul id="cartItems"></ul>
-        <div class="report-summary-grid">
-          <div><strong>Subtotal</strong><div id="cartSubtotal">Rs. 0</div></div>
-          <div><strong>Discount</strong><div id="cartDiscount">Rs. 0</div></div>
-          <div><strong>Total</strong><div id="cartTotal">Rs. 0</div></div>
+      <!-- ══════════════════════════════════════════
+           SECTION: REGISTER CUSTOMER
+      ══════════════════════════════════════════ -->
+      <section class="content-section" id="registerSection">
+        <h2>Register New Customer</h2>
+
+        <div class="two-col">
+          <!-- Customer Info -->
+          <div class="form-card">
+            <h3>Account Details</h3>
+            <form id="registerForm" class="action-form" style="margin-top: 16px;">
+              <div class="form-row">
+                <div class="form-group-col">
+                  <label>Full Name *</label>
+                  <input type="text" name="fullName" required>
+                </div>
+                <div class="form-group-col">
+                  <label>Username *</label>
+                  <input type="text" name="username" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group-col">
+                  <label>Email *</label>
+                  <input type="email" name="email" required>
+                </div>
+                <div class="form-group-col">
+                  <label>Phone *</label>
+                  <input type="tel" name="phone" required>
+                </div>
+              </div>
+              <div class="form-group-col">
+                <label>Address *</label>
+                <textarea name="address" rows="2" required></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group-col">
+                  <label>Password *</label>
+                  <input type="password" name="password" required minlength="6">
+                </div>
+                <div class="form-group-col">
+                  <label>Confirm Password *</label>
+                  <input type="password" name="confirmPassword" required>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Vehicle Info -->
+          <div>
+            <div class="form-card" style="margin-bottom:20px">
+              <h3>Vehicle Details</h3>
+              <div class="action-form" style="margin-top: 16px;">
+                <div class="form-row">
+                  <div class="form-group-col">
+                    <label>Vehicle Number *</label>
+                    <input type="text" id="reg_vehicleNumber" placeholder="e.g. BA-01-PA-1234" required>
+                  </div>
+                  <div class="form-group-col">
+                    <label>Make / Brand *</label>
+                    <input type="text" id="reg_make" placeholder="e.g. Toyota" required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group-col">
+                    <label>Model *</label>
+                    <input type="text" id="reg_model" placeholder="e.g. Corolla" required>
+                  </div>
+                  <div class="form-group-col">
+                    <label>Year *</label>
+                    <input type="number" id="reg_year" min="1900" max="2026" placeholder="e.g. 2018" required>
+                  </div>
+                </div>
+                <div class="form-group-col">
+                  <label>Mileage (km)</label>
+                  <input type="number" id="reg_mileage" value="0" min="0" placeholder="0">
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" id="registerCustomerBtn" style="width:100%; padding:14px; font-size:14px">
+              Register Customer
+            </button>
+          </div>
         </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════
+           SECTION: REPORTS
+      ══════════════════════════════════════════ -->
+      <section class="content-section" id="reportsSection">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h2>Customer Reports</h2>
+          <button class="btn btn-ghost" id="loadSummaryBtn">↻ Refresh</button>
+        </div>
+
+        <!-- Stats -->
+        <div class="stat-strip" id="reportStats">
+          <div class="stat-card"><div class="stat-label">Total Customers</div><div class="stat-value accent" id="statTotal">—</div></div>
+          <div class="stat-card"><div class="stat-label">Total Revenue</div><div class="stat-value success" id="statRevenue">—</div></div>
+          <div class="stat-card"><div class="stat-label">Outstanding</div><div class="stat-value danger" id="statOutstanding">—</div></div>
+          <div class="stat-card"><div class="stat-label">Regular Customers</div><div class="stat-value info" id="statRegular">—</div></div>
+        </div>
+
+        <div class="three-col">
+          <div class="form-card">
+            <h3>🏆 Top Spenders</h3>
+            <ul class="report-list" id="topSpenders" style="margin-top: 12px;"><li><span class="text-muted">Loading…</span></li></ul>
+          </div>
+          <div class="form-card">
+            <h3>🔁 Regular Customers</h3>
+            <ul class="report-list" id="regularCustomers" style="margin-top: 12px;"><li><span class="text-muted">Loading…</span></li></ul>
+          </div>
+          <div class="form-card">
+            <h3>⚠️ Pending Credits</h3>
+            <ul class="report-list" id="pendingCredits" style="margin-top: 12px;"><li><span class="text-muted">Loading…</span></li></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ══════ MODAL: ADD VEHICLE ══════ -->
+  <div class="modal" id="addVehicleModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Add Vehicle</h2>
+        <button class="modal-close" onclick="closeModal('addVehicleModal')">&times;</button>
+      </div>
+      <div class="modal-body">
         <div class="form-grid">
-          <input id="paidAmount" type="number" placeholder="Paid amount" />
-          <button id="processSaleBtn">Create Invoice</button>
+          <div class="form-group">
+            <label>Vehicle Number *</label>
+            <input type="text" id="av_vehicleNumber" placeholder="e.g. BA-01-PA-1234">
+          </div>
+          <div class="form-group">
+            <label>Make / Brand *</label>
+            <input type="text" id="av_make" placeholder="e.g. Toyota">
+          </div>
+          <div class="form-group">
+            <label>Model *</label>
+            <input type="text" id="av_model" placeholder="e.g. Corolla">
+          </div>
+          <div class="form-group">
+            <label>Year *</label>
+            <input type="number" id="av_year" min="1900" max="2026" placeholder="e.g. 2018">
+          </div>
+          <div class="form-group full-width">
+            <label>Mileage (km)</label>
+            <input type="number" id="av_mileage" placeholder="0">
+          </div>
         </div>
-      </section>
+        <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; padding-top: 16px; border-top: 1px solid #f0f0f0;">
+          <button class="btn btn-ghost" onclick="closeModal('addVehicleModal')">Cancel</button>
+          <button class="btn btn-primary" onclick="submitAddVehicle()">Add Vehicle</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-      <section class="panel">
-        <h2>Customer Summary</h2>
-        <button id="loadSummaryBtn">Load Customer Report</button>
-        <div class="report-grid">
-          <div>
-            <h3>Top Spenders</h3>
-            <ul id="topSpenders"></ul>
+  <!-- ══════ MODAL: INVOICE EMAIL ══════ -->
+  <div class="modal" id="emailModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Send Invoice by Email</h2>
+        <button class="modal-close" onclick="closeModal('emailModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>Invoice ID</label>
+            <input type="text" id="emailInvoiceId" readonly style="background: #f8f9fb; cursor: not-allowed; opacity: 0.8;">
           </div>
-          <div>
-            <h3>Regular Customers</h3>
-            <ul id="regularCustomers"></ul>
+          <div class="form-group full-width">
+            <label>Recipient Email *</label>
+            <input type="email" id="emailAddress" placeholder="customer@email.com">
           </div>
-          <div>
-            <h3>Pending Credit</h3>
-            <ul id="pendingCredits"></ul>
+          <div class="form-group full-width">
+            <label>Note (optional)</label>
+            <textarea id="emailNote" rows="3" placeholder="Any message to include with the invoice…"></textarea>
           </div>
         </div>
-      </section>
-    </section>
-  </main>
+        <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; padding-top: 16px; border-top: 1px solid #f0f0f0;">
+          <button class="btn btn-ghost" onclick="closeModal('emailModal')">Cancel</button>
+          <button class="btn btn-success" onclick="submitSendEmail()">Send Invoice</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-  <p id="message" class="message"></p>
+  <!-- Toast Notifications Backdrop -->
+  <div id="toastContainer"></div>
 
   <script src="js/shared.js"></script>
   <script src="js/staff.js"></script>

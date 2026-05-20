@@ -3,92 +3,290 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>No Limits Customer Panel</title>
-  <link rel="stylesheet" href="css/style.css?v=2" />
+  <title>No Limits - Customer Dashboard</title>
+  <link rel="stylesheet" href="css/style.css?v=6" />
 </head>
 <body class="customer-page">
-  <header class="app-header customer-header">
-    <div>
-      <h1>Customer Dashboard</h1>
-      <p>Track your profile, appointments, and service requests in one place.</p>
+  <!-- Clean Top Navigation -->
+  <nav class="top-navbar">
+    <div class="navbar-container">
+      <div class="navbar-logo">
+        <span>No Limits</span>
+      </div>
+      <div class="navbar-right">
+        <button id="profileMenuBtn" class="profile-btn">👤</button>
+        <div id="profileMenuDropdown" class="profile-menu-dropdown">
+          <div class="profile-menu-header">
+            <p id="profileMenuName">Customer</p>
+            <small id="profileMenuEmail">email@example.com</small>
+          </div>
+          <hr>
+          <button id="editProfileMenuBtn" class="menu-option">✏️ Edit Profile</button>
+          <button id="logoutMenuBtn" class="menu-option logout">🚪 Logout</button>
+        </div>
+      </div>
     </div>
-    <div class="page-actions">
-      <span id="customerWelcome">Welcome, Customer</span>
-      <button id="logoutBtn" class="secondary">Logout</button>
-    </div>
-  </header>
+  </nav>
 
-  <main class="container dashboard-layout">
+  <!-- Profile Edit Modal -->
+  <div id="editProfileModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Edit Profile</h2>
+        <button class="modal-close" id="closeEditModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="edit-tabs">
+          <button class="edit-tab-btn active" data-tab="info">Personal Info</button>
+          <button class="edit-tab-btn" data-tab="password">Change Password</button>
+        </div>
+
+        <!-- Personal Info Tab -->
+        <div id="info-tab" class="edit-tab-content active">
+          <form id="editProfileForm" class="form-grid">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input name="fullName" placeholder="Full name" required />
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input name="phone" placeholder="Phone" required />
+            </div>
+            <div class="form-group">
+              <label>Address</label>
+              <input name="address" placeholder="Address" required />
+            </div>
+            <div class="form-group full-width">
+              <label>Email</label>
+              <input name="email" type="email" placeholder="Email" disabled />
+              <small>Email cannot be changed</small>
+            </div>
+            <button type="submit" class="form-submit-btn">Update Profile</button>
+          </form>
+        </div>
+
+        <!-- Change Password Tab -->
+        <div id="password-tab" class="edit-tab-content">
+          <form id="changePasswordForm" class="form-grid">
+            <div class="form-group">
+              <label>Current Password</label>
+              <input type="password" name="currentPassword" placeholder="Enter current password" required />
+            </div>
+            <div class="form-group">
+              <label>New Password</label>
+              <input type="password" name="newPassword" placeholder="Enter new password" required />
+            </div>
+            <div class="form-group">
+              <label>Confirm Password</label>
+              <input type="password" name="confirmPassword" placeholder="Confirm new password" required />
+            </div>
+            <button type="submit" class="form-submit-btn">Update Password</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vehicle Edit/Add Modal -->
+  <div id="vehicleModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="vehicleModalTitle">Add Vehicle</h2>
+        <button class="modal-close" id="closeVehicleModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="vehicleForm" class="form-grid">
+          <input type="hidden" name="id" id="vehicleIdInput" />
+          <div class="form-group">
+            <label>Vehicle Number</label>
+            <input name="vehicleNumber" placeholder="e.g. BA-01-PA-1234" required />
+          </div>
+          <div class="form-group">
+            <label>Make / Brand</label>
+            <input name="make" placeholder="e.g. Toyota" required />
+          </div>
+          <div class="form-group">
+            <label>Model</label>
+            <input name="model" placeholder="e.g. Corolla" required />
+          </div>
+          <div class="form-group">
+            <label>Year</label>
+            <input name="year" type="number" min="1900" max="2026" placeholder="e.g. 2018" required />
+          </div>
+          <div class="form-group full-width">
+            <label>Mileage (km)</label>
+            <input name="mileage" type="number" min="0" placeholder="0" required />
+          </div>
+          <button type="submit" class="form-submit-btn" id="vehicleSubmitBtn">Save Vehicle</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Welcome Section -->
+  <section class="welcome-section">
+    <div class="welcome-container">
+      <div class="welcome-text">
+        <span class="welcome-label">CUSTOMER PORTAL</span>
+        <h1 id="welcomeName">Welcome Back, Customer!</h1>
+        <p id="welcomeSubtitle">Manage your appointments, track purchases, and submit service requests all in one place.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="main-container">
     <aside class="sidebar">
-      <div class="sidebar-brand">
-        <span>Customer Center</span>
-        <small>My account</small>
+      <div class="sidebar-header">
+        <h3>Menu</h3>
       </div>
       <nav class="sidebar-nav">
-        <a href="#profileSection">Profile</a>
-        <a href="#historySection">History</a>
-        <a href="#actionsSection">Service Requests</a>
+        <a href="#dashboardSection" class="nav-link active">Dashboard</a>
+        <a href="#historySection" class="nav-link">History</a>
+        <a href="#vehiclesSection" class="nav-link">My Vehicles</a>
+        <a href="#appointmentsSection" class="nav-link">Book Appointment</a>
+        <a href="#partsSection" class="nav-link">Request Part</a>
+        <a href="#reviewsSection" class="nav-link">Leave Review</a>
       </nav>
-      <div class="sidebar-panel">
-        <h3>My Summary</h3>
-        <ul>
-          <li>Active appointments</li>
-          <li>Open requests</li>
-          <li>Recent reviews</li>
-        </ul>
+      <div class="sidebar-stats">
+        <h3>Your Stats</h3>
+        <div class="stats-item">
+          <span class="stats-label">Total Appointments</span>
+          <span class="stats-value" id="sidebarAppointments">0</span>
+        </div>
+        <div class="stats-item">
+          <span class="stats-label">Total Purchases</span>
+          <span class="stats-value" id="sidebarPurchases">0</span>
+        </div>
       </div>
     </aside>
 
-    <section class="main-panel">
-      <section class="panel" id="profileSection">
-        <h2>Your Profile</h2>
-        <div id="profileInfo"></div>
-        <form id="updateProfileForm" class="form-grid">
-          <input name="fullName" placeholder="Full name" required />
-          <input name="phone" placeholder="Phone" required />
-          <input name="address" placeholder="Address" required />
-          <button type="submit">Update Profile</button>
-        </form>
-      </section>
-
-      <section class="panel" id="historySection">
-        <h2>History</h2>
-        <div id="historyDetails"></div>
-      </section>
-
-      <section class="panel" id="actionsSection">
-        <div class="grid-3">
-          <div class="panel action-card">
-            <h3>Book Appointment</h3>
-            <form id="appointmentForm" class="stack-form">
-              <input name="vehicleId" type="number" placeholder="Vehicle ID (optional)" />
-              <input name="appointmentDate" type="datetime-local" required />
-              <textarea name="serviceReason" placeholder="Service reason" required></textarea>
-              <button type="submit">Book Appointment</button>
-            </form>
+    <main class="content-area">
+      <!-- Dashboard Section -->
+      <section class="content-section" id="dashboardSection">
+        <h2>Dashboard Overview</h2>
+        <div class="cards-grid">
+          <div class="info-card">
+            <div class="card-icon">📅</div>
+            <div class="card-content">
+              <h3>Appointments</h3>
+              <p id="appointmentCountDisplay">0 booked</p>
+            </div>
           </div>
-          <div class="panel action-card">
-            <h3>Request Part</h3>
-            <form id="partRequestForm" class="stack-form">
-              <input name="partName" placeholder="Part name" required />
-              <textarea name="notes" placeholder="Notes about your request"></textarea>
-              <button type="submit">Submit Request</button>
-            </form>
+          <div class="info-card">
+            <div class="card-icon">🛒</div>
+            <div class="card-content">
+              <h3>Purchases</h3>
+              <p id="purchaseCountDisplay">0 transactions</p>
+            </div>
           </div>
-          <div class="panel action-card">
-            <h3>Review Service</h3>
-            <form id="reviewForm" class="stack-form">
-              <input name="rating" type="number" min="1" max="5" placeholder="Rating 1-5" required />
-              <textarea name="comment" placeholder="Your review" required></textarea>
-              <button type="submit">Submit Review</button>
-            </form>
+          <div class="info-card">
+            <div class="card-icon">⭐</div>
+            <div class="card-content">
+              <h3>Reviews</h3>
+              <p id="reviewCountDisplay">0 submitted</p>
+            </div>
           </div>
         </div>
       </section>
-    </section>
-  </main>
 
-  <p id="message" class="message"></p>
+      <!-- History Section -->
+      <section class="content-section" id="historySection">
+        <h2>Your History</h2>
+        <div id="historyDetails" class="history-container"></div>
+      </section>
+
+      <!-- My Vehicles Section -->
+      <section class="content-section" id="vehiclesSection">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h2>My Vehicles</h2>
+          <button class="submit-btn" onclick="showAddVehicleModal()" style="width: auto; padding: 8px 16px;">+ Add Vehicle</button>
+        </div>
+        <div class="table-wrap">
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="border-bottom: 1px solid #444;">
+                <th style="text-align: left; padding: 10px;">Vehicle Number</th>
+                <th style="text-align: left; padding: 10px;">Make</th>
+                <th style="text-align: left; padding: 10px;">Model</th>
+                <th style="text-align: left; padding: 10px;">Year</th>
+                <th style="text-align: left; padding: 10px;">Mileage (km)</th>
+                <th style="text-align: left; padding: 10px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="myVehiclesTable">
+              <tr><td colspan="6" class="empty-state" style="padding: 20px; text-align: center; color: #888;">No vehicles registered yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Book Appointment Section -->
+      <section class="content-section" id="appointmentsSection">
+        <h2>Book an Appointment</h2>
+        <div class="form-card">
+          <form id="appointmentForm" class="action-form">
+            <div class="form-row">
+              <div class="form-group-col">
+                <label>Appointment Date</label>
+                <input name="appointmentDate" type="date" required />
+              </div>
+              <div class="form-group-col">
+                <label>Vehicle ID (Optional)</label>
+                <input name="vehicleId" type="number" placeholder="Enter vehicle ID" />
+              </div>
+            </div>
+            <div class="form-group-col">
+              <label>Service Description</label>
+              <textarea name="serviceReason" placeholder="Describe what service you need" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Book Appointment</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Request Part Section -->
+      <section class="content-section" id="partsSection">
+        <h2>Request a Part</h2>
+        <div class="form-card">
+          <form id="partRequestForm" class="action-form">
+            <div class="form-group-col">
+              <label>Part Name</label>
+              <input name="partName" placeholder="What part do you need?" required />
+            </div>
+            <div class="form-group-col">
+              <label>Additional Notes</label>
+              <textarea name="notes" placeholder="Add any additional information"></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Submit Request</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Leave Review Section -->
+      <section class="content-section" id="reviewsSection">
+        <h2>Leave a Review</h2>
+        <div class="form-card">
+          <form id="reviewForm" class="action-form">
+            <div class="form-row">
+              <div class="form-group-col">
+                <label>Rating (1-5 stars)</label>
+                <input name="rating" type="number" min="1" max="5" placeholder="5" required />
+              </div>
+            </div>
+            <div class="form-group-col">
+              <label>Your Review</label>
+              <textarea name="comment" placeholder="Share your experience with our service" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Submit Review</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer"></div>
 
   <script src="js/shared.js"></script>
   <script src="js/customer.js"></script>
